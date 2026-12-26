@@ -36,6 +36,9 @@ jobs:
           distribution: temurin
           java-version: "21"
 
+      - name: Prepare APK output directory
+        run: mkdir -p output
+
       - name: Build Android APK
         uses: sparkfabrik/android-build-action@v1.5.0
         with:
