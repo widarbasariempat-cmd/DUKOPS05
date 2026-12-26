@@ -859,7 +859,7 @@ async function processSubmission() {
         ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
         ctx.drawImage(img, 0, 0, newW, newH);
         
-        const jpgBase64 = c.toDataURL('image/jpeg', JPEG_QUALITY).split('base64,')[1];
+        const jpegBase64 = c.toDataURL('image/jpeg', JPEG_QUALITY).split('base64,')[1];
 
         // === 2. BUAT DATA WATERMARK JSON (ARRAY SESUAI CONTOH) ===
         const watermarkData = [
@@ -871,9 +871,9 @@ async function processSubmission() {
             }
         ];
 
-        // === 3. SUSUN ZIP (jpg + txt + json) ===
+        // === 3. SUSUN ZIP (jpeg + txt + json) ===
         const zip = new JSZip();
-        zip.file(`${baseFileName}.jpg`, jpgBase64, { base64: true });
+        zip.file(`${baseFileName}.jpeg`, jpegBase64, { base64: true });
         zip.file(`${baseFileName}.txt`, narasiContent);
         zip.file(`${baseFileName}.json`, JSON.stringify(watermarkData, null, 2));
 
