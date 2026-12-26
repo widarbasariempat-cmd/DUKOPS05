@@ -42,7 +42,7 @@ jobs:
           project-path: android
           output-path: output/dukops-debug.apk
           gradle-task: assembleDebug
-          ruby-version: "3.3.6"
+          ruby-version: "3.3"
           bundler-version: "2.5.23"
           fastlane-version: "2.213.0"
 
