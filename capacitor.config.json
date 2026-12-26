@@ -1,0 +1,8 @@
+{
+  "appId": "id.go.tniad.dukops05",
+  "appName": "DUKOPS BABINSA",
+  "webDir": "dist",
+  "android": {
+    "allowMixedContent": true
+  }
+}
