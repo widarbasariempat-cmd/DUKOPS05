@@ -904,6 +904,7 @@ function downloadAllUraianTxt() {
 }
 
 let originalDocumentTitle = document.title;
+let pendingPdfDocumentTitle = "";
 if (printButton) {
   printButton.addEventListener("click", () => {
     applyBlackWhiteToSignatures(document);
@@ -919,8 +920,10 @@ if (printButton) {
       const monthName = monthNames[Number(currentMonthIndex)] ||
         monthNames[now.getMonth()];
       originalDocumentTitle = document.title;
-      document.title =
-        `${villageCode}-${safeVillageName}_${monthName}_${currentYearValue}`.trim();
+      pendingPdfDocumentTitle = window.PdfFileName?.build
+        ? window.PdfFileName.build(villageCode, safeVillageName, Number(currentMonthIndex), currentYearValue)
+        : `${villageCode}-${safeVillageName}_${monthName}_${currentYearValue}`.trim();
+      document.title = pendingPdfDocumentTitle;
       document.body.classList.remove("printing-a", "printing-b", "printing-both");
       document.body.classList.add("printing-both");
       document.body.insertBefore(budgetDocument, reportDocument);
@@ -935,8 +938,15 @@ if (printButton) {
   });
 }
 
+window.addEventListener("beforeprint", () => {
+  if (pendingPdfDocumentTitle) {
+    document.title = pendingPdfDocumentTitle;
+  }
+});
+
 window.addEventListener("afterprint", () => {
   document.title = originalDocumentTitle;
+  pendingPdfDocumentTitle = "";
   document.body.classList.remove("printing-a", "printing-b", "printing-both");
   document.body.insertBefore(reportDocument, budgetDocument);
 });
