@@ -238,6 +238,23 @@
     <script src="js/report-sync.js"></script>
     <script src="app.js"></script>
     <script>
+        (function () {
+            const reportFrame = document.getElementById('reportAppFrame');
+            let originalPrintTitle = null;
+            window.addEventListener('message', function (event) {
+                if (event.source !== reportFrame?.contentWindow || event.data?.type !== 'DUKOPS_REPORT_PRINT_TITLE') return;
+
+                if (event.data.action === 'set' && typeof event.data.title === 'string') {
+                    if (originalPrintTitle === null) originalPrintTitle = document.title;
+                    document.title = event.data.title;
+                } else if (event.data.action === 'restore' && originalPrintTitle !== null) {
+                    document.title = originalPrintTitle;
+                    originalPrintTitle = null;
+                }
+            });
+        })();
+    </script>
+    <script>
         // License gate: access requires a renewal key after December 31, 2026.
         (function () {
             const expiryDate = new Date(2027, 0, 1);

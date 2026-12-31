@@ -924,6 +924,13 @@ if (printButton) {
         ? window.PdfFileName.build(villageCode, safeVillageName, Number(currentMonthIndex), currentYearValue)
         : `${villageCode}-${safeVillageName}_${monthName}_${currentYearValue}`.trim();
       document.title = pendingPdfDocumentTitle;
+      if (window.parent !== window) {
+        window.parent.postMessage({
+          type: "DUKOPS_REPORT_PRINT_TITLE",
+          action: "set",
+          title: pendingPdfDocumentTitle
+        }, window.location.origin === "null" ? "*" : window.location.origin);
+      }
       document.body.classList.remove("printing-a", "printing-b", "printing-both");
       document.body.classList.add("printing-both");
       document.body.insertBefore(budgetDocument, reportDocument);
@@ -947,6 +954,12 @@ window.addEventListener("beforeprint", () => {
 window.addEventListener("afterprint", () => {
   document.title = originalDocumentTitle;
   pendingPdfDocumentTitle = "";
+  if (window.parent !== window) {
+    window.parent.postMessage({
+      type: "DUKOPS_REPORT_PRINT_TITLE",
+      action: "restore"
+    }, window.location.origin === "null" ? "*" : window.location.origin);
+  }
   document.body.classList.remove("printing-a", "printing-b", "printing-both");
   document.body.insertBefore(reportDocument, budgetDocument);
 });
